@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "HB=$(brew --prefix) && mkdir -p build && clang++ -std=c++17 -g -DGL_SILENCE_DEPRECATION -I include -I \"$HB/include\" main.cpp InitShader.cpp glad.c -L \"$HB/lib\" -lglfw -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -o build/app"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": "$gcc"
+        }
+    ]
+}

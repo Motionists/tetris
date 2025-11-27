@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "HB=$(brew --prefix) && mkdir -p build && clang++ -std=c++17 -g -DGL_SILENCE_DEPRECATION -I include -I \"$HB/include\" src/*.cpp src/glad.c -L \"$HB/lib\" -lglfw -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -o build/app"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": "$gcc"
+        }
+    ],
+    "configurations": [
+        {
+            "name": "Run app (macOS, lldb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/app",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "lldb",
+            "externalConsole": false,
+            "preLaunchTask": "build"
+        }
+    ]
+}
